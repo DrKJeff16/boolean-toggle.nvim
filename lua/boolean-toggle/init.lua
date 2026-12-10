@@ -43,6 +43,7 @@ local convert_to_false = { ---@type table<string, BooleanToggle.ConvertSpec>
   True = { 'False', ft = { '*' } },
   YES = { 'NO', ft = { '*' } },
   Yes = { 'No', ft = { '*' } },
+  ['not None'] = { 'None', ft = { 'python' } },
   ['true'] = { 'false', ft = { '*' } },
   always = { 'never', ft = { '*' } },
   enable = { 'disable', ft = { '*' } },
@@ -63,6 +64,7 @@ local convert_to_true = { ---@type table<string, BooleanToggle.ConvertSpec>
   NO = { 'YES', ft = { '*' } },
   Never = { 'Always', ft = { '*' } },
   No = { 'Yes', ft = { '*' } },
+  None = { 'not None', ft = { 'python' } },
   OFF = { 'ON', ft = { '*' } },
   Off = { 'On', ft = { '*' } },
   ['false'] = { 'true', ft = { '*' } },
@@ -110,7 +112,7 @@ setmetatable(M, {
     end
 
     ---@cast k string
-    if Util.mod_exists('boolean-toggle.' .. k) then
+    if Util.mod_exists('boolean-toggle.' .. k) and k ~= 'init' then
       return get(self, k, require('boolean-toggle.' .. k))
     end
   end,
@@ -221,15 +223,16 @@ function M.setup(opts)
     })
   end
 
-  if not config.custom_spec then
-    return
-  end
-
-  for _, spec in ipairs(config.custom_spec) do
-    assert(
-      spec.yes and spec.no,
-      ('Spec is missing either its `yes` and/or `no` values\nyes: `%s`\nno: `%s`'):format(spec.yes or '', spec.no or '')
-    )
+  if config.custom_spec then
+    for _, spec in ipairs(config.custom_spec) do
+      assert(
+        spec.yes and spec.no,
+        ('Spec is missing either its `yes` and/or `no` values\nyes: `%s`\nno: `%s`'):format(
+          spec.yes or '',
+          spec.no or ''
+        )
+      )
+    end
   end
 end
 

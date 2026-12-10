@@ -109,7 +109,7 @@ function M.dedup(T)
   local NT = {}
   for _, v in ipairs(T) do
     local not_dup = false
-    if M.is_type('table', v) then
+    if type(v) == 'table' then
       not_dup = not vim.tbl_contains(NT, function(val)
         return vim.deep_equal(val, v)
       end, { predicate = true })
@@ -126,6 +126,8 @@ end
 ---@param feature string
 ---@return boolean has
 function M.vim_has(feature)
+  M.validate({ feature = { feature, { 'string' } } })
+
   return vim.fn.has(feature) == 1
 end
 
@@ -158,6 +160,8 @@ end
 ---@return integer len
 function M.get_dict_size(T)
   M.validate({ T = { T, { 'table' } } })
+
+  assert(not vim.islist(T), 'List-like tables are not allowed')
 
   local len = 0
   for _ in pairs(T) do

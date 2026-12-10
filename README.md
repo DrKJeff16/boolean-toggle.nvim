@@ -55,7 +55,7 @@ If you wish to lazy-load this plugin:
 ```lua
 {
   'DrKJeff16/boolean-toggle.nvim',
-  cmd = { 'Bool' }, -- Lazy-load by commands
+  cmd = { 'Bool', 'BoolToFalse', 'BoolToTrue' }, -- Lazy-load by commands
   opts = {},
 }
 ```
@@ -95,8 +95,7 @@ require('plug').add({
 <summary>paq-nvim</summary>
 
 ```lua
-local paq = require('paq')
-paq({ 'DrKJeff16/boolean-toggle.nvim' })
+require('paq')({ 'DrKJeff16/boolean-toggle.nvim' })
 ```
 
 </details>
@@ -153,15 +152,15 @@ require('boolean-toggle').setup({
   -- Each option can be either 'nil' or a keymap of your liking.
   -- MAKE SURE THEY DON'T OVERLAP!
   keymaps = {
-    toggle = nil,    -- Toggles booleans under the cursor
     to_false = nil,  -- Sets boolean under cursor to `false`
     to_true = nil,   -- Sets boolean under cursor to `true`
+    toggle = nil,    -- Toggles booleans under the cursor
 
     -- Or, if you wish to use them:
     --
-    -- toggle = '<KEYMAP>',
     -- to_false = '<KEYMAP>',
     -- to_true = '<KEYMAP>',
+    -- toggle = '<KEYMAP>',
   },
 })
 ```
